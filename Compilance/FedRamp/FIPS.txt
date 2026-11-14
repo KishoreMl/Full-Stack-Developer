@@ -12,7 +12,6 @@ FIPS - Fedral Information Processing standards:
     - FIPS 140-2  = older cryptograpic module standard
     - FIPS 140-3  = newer standard based on the international ISO/IEC 19790 standard 
 
-
     - CMVP : Cryptographic Module Validation Program 
     - CAVP : Cryptographic Algorithm validation Program   
 
