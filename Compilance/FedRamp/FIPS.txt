@@ -1,0 +1,39 @@
+FIPS - Fedral Information Processing standards: 
+
+    - FIPS mainly refers to the security that U.S fedaral agencies require for protecting sensitive information.
+    - If an application encrypts its data, for FedRamp environments, cryptographic operations needs to use
+      FIPS-validated cryptographic modules. 
+
+    - FedRamp : security authorization framework
+    - FIPS    : specific fedaral security standards used within the framework
+
+
+ Types of FIPS standards:
+    - FIPS 140-2  = older cryptograpic module standard
+    - FIPS 140-3  = newer standard based on the international ISO/IEC 19790 standard 
+
+
+    - CMVP : Cryptographic Module Validation Program 
+    - CAVP : Cryptographic Algorithm validation Program   
+
+FIPS approved cryptographic alogorithms/functions
+
+    - AES-256 
+    - AES-GCM 
+    - SHA-256 / SHA-384 / SHA-512
+    - HMAC-SHA-256 
+    - RSA 
+    - ECDSA 
+    - ECDH / ECC Key Agreement 
+
+The FedRamp assessment may ask questions such as
+
+    - What cryptograpic module is used?
+    - What is the CMVP certificate number?
+    - What version is deployed?
+    - Is the opertainal environment covered?
+    - Is the module operating in FIPS-approved mode?
+    - Which approved algorithms are being used?
+
+
+
