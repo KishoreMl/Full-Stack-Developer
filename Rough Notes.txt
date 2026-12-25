@@ -1,0 +1,5 @@
+- What is snapshot API? Difference between snapshot in DB and snapshot API?
+
+- What is an API gateway? What is Difference between load balancer & API Gateway?
+
+- Take notes System desinf first chapter. 
