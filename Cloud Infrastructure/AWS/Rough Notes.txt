@@ -1,0 +1,5 @@
+- What is access keys?
+- How Does an IAM Policy look like?
+- What is an AMI?
+- What is a security group?
+- What is inbound & outbound traffic?

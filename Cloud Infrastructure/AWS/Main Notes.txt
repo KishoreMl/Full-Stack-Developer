@@ -1,0 +1,485 @@
+1. AWS Regions: 
+    - Physical location in world where the AWS data centers are located.
+    - Each region is completely isolated from other Regions
+    - You choose your region to deploy your resources (Eg., EC2, RDS, S3)
+    
+    Example regions:
+          Region Name              | Region code    | Location 
+        -----------------------------------------------------------------
+        - US East (N Virginia)     | us-east-1      | United States
+        - US West (Oregon)         | us-west-2      | United States
+        - Europe (Frankfurt)       | eu-central-1   | Germany
+        - Europe (Ireland)         | eu-west-1      | Ireland
+        - Asia Pacific (Singapore) | ap-southeast-1 | Singapore
+        - Asia Pacific (Tokyo)     | ap-northeast-1 | Japan
+        - Asia Pacific (Sydney)    | ap-southeast-2 | Australia 
+
+     Advantages:
+        - Low latency       : Serve users from nearest regions
+        - High Availability : Run workloads in multiple regions 
+        - Disaster recovery : Failover to another region
+        - Compilance        : Meet data residency requirements (Keep data in US)
+        - Scalability       : Scale gloablly based on demand  
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. EC2 - Elastic Cloud Compute
+    - Provide virtual servers in AWS 
+    - Run applications without buying physical servers
+    - Choose CPU, memory, storage and operating systems
+    - Scale instances up or down based on demand
+
+    Key Components:
+        - AMI           : Template used to launch an instances
+        - Instance Type : Defines CPU, memory and network capacity 
+        - EBS           : Persistance storage for EC2
+        - Security Group: Controls inbound & outbound traffic
+
+    Best Practices:
+        - Use IAM roles instead of storing access keys
+        - Follow least Privilege for security groups
+        - Enable couldwatch monitoring
+        - Use Auto Scaling + Load Balancer for high availablity
+        - Regularly patch and update EC2 instances     
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. IAM - Identity Access Management
+    - Controls who can access AWS resources
+    - Authentication : verify identity
+    - Authorization  : Grant permissions
+    - Helps you manage users, groups, roles and policies
+    - Protects your AWS applications & infrastructure
+
+    Key Components:
+        - Users    : Individual people or applications that access AWS 
+        - Groups   : Collection of users with same permissions
+        - Roles    : Temporary access for services or users 
+        - Policies : Define what actions are allowed or denied on AWS resources.
+
+    Best Practices:
+        - Enable MFA (Multi Factor Authentication)
+        - Follow least privilege (give only required permissions)
+        - Rotate Access Keys Regularly
+        - Avoid using Root User for daily operations
+        - Use IAM Roles instead of long-term credentials
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+4. VPC  - Virtual Private Cloud
+    - Lets you launch AWS resources in a logically isolated virtual network. 
+    - You have full control over IP address ranges, subnets, route table, and network gateways.
+    - It is the foundation of the AWS cloud infrastructure.
+
+    Key Components: 
+        - VPC              : Your isolated virtual network
+        - Subnets          : Divide your VPC into smaller segments
+        - Internet Gateway : Allows communication between VPC & the internet
+        - NAT Gateway      : Allows outbound internet access for private subnets, but not inbound.
+        - Route Table      : Controls where network traffic is directed
+        - Security Groups  : Acts as a firewall for your resources
+        - Network ACL      : Stateless firewall to control traffic at the subnet level
+
+    Best Practices:
+        - Use public subnet for resources that need internet access.
+        - Use private subnet for backend resources.
+        - Use NAT Gateway for private subnet outbound internet access. 
+        - Follow least privilege using Security groups
+        - Monitor VPC using CloudWatch.    
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5. EBS - Elastic Block Storage
+    - It provides persistent block storage for EC2 instances.
+    - Data is stored in volumes that you can attach to your instances.
+    - EBS Volumes are automatically replicated within an availablity zone for high availablity.
+    - Your data remains even if the instance stops or reboots.
+
+    Key Features:
+        - Persistant       : Data remains even after instance stop/reset.
+        - Durable          : Data is replicated within the same availablity zone.
+        - High Performance : Optimized for low-latency and high IOPS.
+        - Resizable        : Easily increase or decrease volume size.
+        - snapshots        : Take point-in-time backups and restore when needed. 
+        - Encrypted        : Encrypt your volumes using AWS KMS.
+
+    Volume types:
+        - gp3  : General purpose SSD 
+        - io2  : Provisioned IOPS SSD 
+        - st1  : Throught Optimized HDD
+        - sc1  : Cold HDD
+        - io1  : Provisioned IOPS SSD 
+
+    Best Practices:
+        - Use gp3 for most workloads to balance cost & Performance.
+        - Take Regular snapshots for backup 
+        - Always encrypt volumes using KMS.
+        - Monitor with cloudwatch for performance 
+        - Use right size volumes to avoid cost.     
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+6. ELB/ALB/NLB - Load balancers
+
+    - Automatically distributes incoming traffic across multiple targets EC2 instances, containers etc.,
+    - Ensure high availablity, scalability  and fault tolerance
+    
+    Elastic Load balancer:
+        - Supports HTTP, HTTPS, TCP Traffic.
+        - Operates at Layer 4 and Layer 7.
+        - Legacy load Balancer
+        - Use case:
+            - Legacy application 
+            - Basic load balancing needs 
+
+    Application Load balancer:
+        - Supports HTTP, HTTPS, WebSocket
+        - Operates at Layer 7 (Application Layer)
+        - Advanced routing (host, path, query-based)
+        - Intergrates with AWS Services like WAF, congnito.  
+        - Use case:
+            - Web application
+            - Micro service architecture 
+            - Container based application 
+
+    Network Load Balancer:
+        - Operates at Layer 4 (Transport Layer).
+        - Supports TCP, TLS, UDP.
+        - Ultra high performance with static IP.
+        - Handles millions of reuests per second.
+        - use cases:
+            - High performance applications 
+            - Gaming, IoT, Secure TCP Traffic.
+
+    Best Practices:
+        - Use ALB for web apps and NLB for high performance applications
+        - Enable health checks for all targets 
+        - Use Security groups to control traffic.
+        - Monitor with cloudWatch 
+        - Combine with auto scaling for fault tolerance.                   
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+7. ROUTE 53
+    - Highly available & scalabile Domain Name Service 
+    - It translates domain names into IP addresses.
+    - It helps in traffic routing to improve performance.
+
+    Use cases:
+        - Website DNS Management
+        - Traffic Routing and Failover
+        - Load balance intergration 
+        - Geo-based content delivery 
+        - Disaster recovery 
+
+    Example Flow:
+    - www.example.com  -->  Route 53 --> Resolves into IP address  --> Routes to healthy Resource --> Response returned to user. 
+
+    Best Practices:
+        - Enable DNSSEC 
+        - Use appropriate routing Policy
+        - Enable health checks for critical resources 
+        - Use TTL wisely for balance cost & performance 
+        - Monitor using cloudWatch metrics 
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+8. RDS - Relational Database Service
+    - AWS RDS is an easy to operate, setup and scale a relational database in the cloud.
+    - You focus on applications, RDS takes care of database.
+    - It handles time consuming admin tasks like provisioning, patching, backups, replication and monitoring.
+
+    Key Features:
+        - Managed Service : AWS handles patching, backups, setup scaling.
+        - High Availability
+        - Automated backups
+        - Scalable 
+        - Secure     : VPC, Security Groups, encryption at rest & in transit.
+
+    RDS Database Engines: 
+        - MySql 
+        - PostgreSQL 
+        - Maria DB 
+        - Qracle 
+        - SQL Server 
+        - Amazon Aurora
+
+    RDS Instance Types:
+        - General Purpose       : balanced compute, memory and network resources (Ex., db.t3.medium)
+        - Memory Optimized      : High memory for in memory databases and caching (Ex,. db.r5.large)
+        - Burstable Performance : Baseline performance with the ability to burst. Cost effective (Ex., db.t3.small)
+
+    RDS Pricing:
+        - pay for what you use 
+        - On-demand instances 
+        - Reserved instances 
+        - AWS Free Tier eligibility
+
+    RDS Storage:
+        - Based on EBS         : Scalble storage with high durability
+        - SSD Storage          : High performance & low latentcy 
+        - Storage Auto Scaling : Automatically scales as your data grows
+
+    Best Practices:
+        - Enable encryption at rest & in transit.
+        - Enable automated backups 
+        - Use Multi-AZ for production 
+        - Monitor with CloudWatch.
+        - Use IAM roles for access
+        - Regularly update & patch                     
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+9. DynamoDB
+    - It is a fully managed NoSQL database service that delivers single-digit-millisecond performance at any scale.
+    - It is serverless, highly available, secure and built for high performance.
+    - It is designed for modern applications with large scale and low latency needs. 
+
+    Key Features:
+        - Serverless       
+        - High Performance 
+        - Highly available & Durable 
+        - Auto Scaling     
+        - Secure           
+        - Global Tables    
+        - Cost Effective 
+
+    Consistency  Levels:
+        - Strong Consistency     : Returns most up-to-date data.
+        - Eventuallly Consistent : High Read performance with slightly stale data.
+
+    Capacity Modes:   
+        (i) Provisioned Capacity
+            - You specify Read/Write capacity
+            - predictable performance 
+            - Best for steady workloads
+
+        (ii) On-demand Capacity  
+            - Pay per request 
+            - No capacity planning 
+            - Ideal for un predictable workloads
+
+    Best Practices: 
+        - Design good partition keys to aviod hot partitions.
+        - Monitor with Cloud Watch metrics.
+        - Use TTL to auto delete old data.
+        - Enable encryption for data protection.
+        - Use Global Table for multiple region access.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+10. Lambda 
+    - Serverless compute service that lets you run code without provisioning or managing servers.
+    - You pay only for the compute time you consume.
+    - Automatically scales your code in response to incoming requests.
+
+    Key Features:
+        - Serverless          : No Servers to provision, manage or scale 
+        - Auto Scaling        : Automatically scale from 0 to thousands of requests 
+        - Cost effective      : Pay only for duration your code Returns
+        - High Availability   : Built-in fault tolerance across multiple AZs.
+        - Secure              : Fine grained IAM permissions and VPC support.
+        - Built-in Monitoring : Intergrated with cloudWatch logs & metrics 
+
+    Supported Runtime languages:
+        - Python
+        - Node.js 
+        - Java 
+        - C# 
+        - GO 
+        - Ruby 
+
+    Use Cases:
+        - Scheduled Tasks 
+        - File Processing 
+        - IoT Data processing 
+        - Microservices backends 
+        - Event Driven applications
+        - Chatbots 
+        - Data pipelines
+
+    Trigger (Event Sources):
+        - S3 
+        - API Gateway 
+        - DynamoDB 
+        - SNS 
+        - SQS 
+        - CloudWatch Events 
+        - EventBridge 
+        - IoT Core 
+
+    Best Practices:
+        - Keep fucntions small & focused
+        - Use environment variables for configuration
+        - Set appropriate timeouts & memory 
+        - Use IAM roles with least privilege 
+        - Enable DLQ and handle errors gracefully
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------                    
+
+11. CloudWatch
+    - It is an monitoring & observability service for AWS resources and applications.
+    - Collects metrics, logs, events and provides events in real time. 
+    - Helps you monitor performances, troubleshoot issues, set alarms and automate actions. 
+
+    Components:
+        - Metrics     : Numerical Data about resources (Eg., CPU Utilization)
+        - Logs        : Log Data from resources, apps, and services 
+        - Alarms      : Trigger actions when metrics cross thresholds.
+        - Events      : Real Time system events from AWS Services.
+        - Dashboards  : Custom Dashboards for visual monitoring 
+        - Insights    : AI-powered insights and anamoly detection
+        - Synthetics  : Monitor availablity and performance of your apps.
+        - ServiceLens : Visualize and analyze service dependencies
+
+    Common Metrics:
+        - CPU Utilization
+        - Network in / Network Out 
+        - ReadOps / WriteOps 
+        - Storage Usage 
+        - StausCheckFailed   
+
+    Log Sources:
+        - EC2 logs 
+        - lambda logs 
+        - ECS logs 
+        - VPC Flow logs 
+        - API Gateway logs 
+        - CloudTrail logs 
+
+    CloudWatch Data Flow:
+        AWS Resource --> Metrics & logs Collection --> CloudWatch --> Visualization --> Alarms --> Actions 
+
+    Use cases:
+        - Monitor EC2, ECS, EKS, lambda etc.,
+        - Centralize application and system logs 
+        - Set alarms and get notified on issues.
+        - troubleshoot issues faster with logs & metrics    
+
+    Best practices:
+        - Use meaning full alarm thresholds
+        - Centralize logs for all environments
+        - Create Dashboards for APIs 
+        - Enable log retention policies 
+        - Use insights for proactive monitoring.   
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+13. SQS - Simple Queue Service
+    - AWS SQS is a fully managed message queueing service that enables decoupled, scalable and reliable communication between services and applications
+    - It stores messages untill they are processed and delete.
+    - Helps you in load balancing, async processing and microservices communication
+
+    Key Features:
+        - Decoupling      : Producer and consumer are decoupled in time and space.
+        - Scalability     : Automatically scales to handle millions of messages.
+        - Reliablity      : High available across multiple AZs. No single point of failure.
+        - Durability      : Messages are stored until they are processed or expire 
+        - Flexible Retry  : Configure visibility timeout and retry policies 
+        - Security        : IAM policies, KMS encryption, and VPC endpoints 
+        - Cost effective  : Pay only for what you use 
+
+
+    Key Concepts:
+        - Queue Type               : Standard / FIFO 
+        - Visibility Timeout       : Time a message is invisible to other consumer after being received 
+        - Message Retention Period : How long messages are retained in the queue 
+        - Delay Queue              : Messages become visible after a configured delay (0 sec - 15 min)
+        - Dead Letter Queue        : Captures failed messages after multiple receive attempts  
+
+    SQS Types:
+        (i) Standard Queue 
+            - Atleast once delivery 
+            - Best effort ordering 
+            - High throughput 
+            - Supports FIFO and non-FIFO 
+            - Ideal for most use cases 
+
+        (ii) FIFO Queue    
+            - First-in-First-out ordering 
+            - Exactly-once processing 
+            - High Throughput with batching 
+            - Ideal for ordered processing
+
+        Message Flow Example:
+            - Producer --> Send Message --> SQS Queue --> Recieve Message --> Consumer (App/Service) 
+
+        Use Cases:
+            - Asynchronous Task processing 
+            - Decoupling Microservices 
+            - Background job processing  
+            - Order processing Systems 
+            - File/Data processing Pipelines 
+            - Iot Data Ingestion 
+            - Load balancing & Traffic buffering
+
+        Best Practices:
+            - Use long polling to reduce empty responses 
+            - Set appropriate visiblity timeout 
+            - use Dead letter queue for failed messages 
+            - Enable Server Side Encryption (SSE) for security 
+            - Monitor queues using CloudWatch Alarms
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+14. SNS - Simple Notification Service
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+15. ECS - Elastic Container service 
+    - It is a fully managed container orchestration service that helps you run, stop, and manage Docker containers easily.
+    
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+16. ECR - Elastic Container Registry 
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+17. Secrets Manager - Secrets & credentials
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+18. Cloud Trail 
+    - CloudTrail is a service that enables governance, compilance, operational auditing, and risk auditing of AWS Account.
+    - It records every API Call made in your AWS Account.
+    - Helps to answer: Who did what? When, from where and Which Resource?
+
+    What does CloudTrail Record?
+        - API Calls made through Console, CLI, SDKs, or AWS Services 
+        - User identity and request details 
+        - Source IP address
+        - Time of request 
+        - Response from AWS Service 
+        - Changes made to resources 
+    
+    Key Benefits:
+        - Security & Compilance : Track all API activity 
+        - Troubleshooting       : Investigate issues easily 
+        - Audit & governance    : Meet regulatory requirements 
+        - Risk Detection        : Identify unusual activity 
+        - Operational Insights  : Understand usage patterns 
+
+    Cloud Trail Types:
+        - Management Events : Record management operations     (Eg., Run instances, Create bucket)
+        - Data Events       : Record resource-level activities (Eg., S3 GetObject, PutObject) (Must be enabled)
+
+    CloudTrail Architecture:
+        - User / Roles  --> AWS API Call --> CloudTrail --> S3 Bucket --> CloudWatch Logs (Monitoring) / Athena/ QuickSight (Analysis)   
+
+    Common Use Cases:
+        - Detect unauthorized API Calls 
+        - Investigate Security incidents 
+        - Track changes to resources 
+        - Meet Compilance requirements (PCI-DSS, HIPAA, SOC 2, ISO)
+        - Analyze API Usage and trends
+
+    Best Practices:
+        - Enable CloudTrail in all regions 
+        - Store logs in S3 bucket with MFA delete
+        - Enable log file validation for integrity 
+        - Use CloudWatch logs or Athena for analysis 
+        - Set up alarms for suspicious activity 
+        - Review logs regularly for security and compilance            
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
